@@ -1,0 +1,20 @@
+/* Demo A, strip the template layer: no lava blobs (slop S5), no eyebrow, no stat tiles,
+   links as text instead of pill buttons (S8), commas instead of middots. ?concept=film,human-strip */
+html[data-concept~="human-strip"] .lava-lamp { display: none; }
+html[data-concept~="human-strip"] #research .eyebrow,
+html[data-concept~="human-strip"] #research .flagship-facts,
+html[data-concept~="human-strip"] #research .flagship-meta span:first-child { display: none; }
+
+html[data-concept~="human-strip"] .project-actions { gap: 1.25rem; align-items: baseline; }
+html[data-concept~="human-strip"] .project-action,
+html[data-concept~="human-strip"] .hero .secondary-btn {
+  min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  color: #d8d4cc; font-size: .875rem; font-weight: 500;
+  text-decoration: underline; text-decoration-color: rgba(216, 212, 204, .35); text-underline-offset: 4px;
+}
+html[data-concept~="human-strip"] .project-action:hover,
+html[data-concept~="human-strip"] .hero .secondary-btn:hover { color: #fff; text-decoration-color: #ff5c2a; }
+html[data-concept~="human-strip"] .project-action-icon { text-decoration: none; font-size: 1rem; }
+html[data-concept~="human-strip"] .hero .secondary-btn { align-self: center; }
+
+html[data-concept~="human-strip"] .project-stack span + span::before { content: ", "; margin: 0; }

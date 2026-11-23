@@ -1,0 +1,19 @@
+/* Demo C, an index instead of a card grid: More projects reads as one list, a row per project
+   (name and kind, what it is, links), like a film's credits. ?concept=film,human-strip,human-type,human-index */
+@media (min-width: 901px) {
+  html[data-concept~="human-index"] #projects .project-records { grid-template-columns: 1fr; }
+  html[data-concept~="human-index"] #projects .project-record,
+  html[data-concept~="human-index"] #projects .project-record-with-media {
+    display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) auto; column-gap: 2.5rem;
+    align-items: baseline; padding: 1.6rem 0; box-shadow: none !important;
+  }
+  html[data-concept~="human-index"] #projects .project-record-header { display: contents; }
+  html[data-concept~="human-index"] #projects .project-record-header > div:first-child { grid-column: 1; grid-row: 1 / span 2; display: flex; flex-direction: column-reverse; gap: .35rem; }
+  html[data-concept~="human-index"] #projects .project-actions { grid-column: 3; grid-row: 1; }
+  html[data-concept~="human-index"] #projects .project-summary { grid-column: 2; grid-row: 1; margin: 0; max-width: 40rem; }
+  html[data-concept~="human-index"] #projects .project-disclosure { grid-column: 2 / span 2; grid-row: 2; margin-top: .8rem; background: none; }
+  html[data-concept~="human-index"] #projects .project-disclosure summary { padding: 0; }
+  html[data-concept~="human-index"] #projects .project-record > img,
+  html[data-concept~="human-index"] #projects .fm-cap { display: none; }
+  html[data-concept~="human-index"] #projects .work-type { padding-left: calc(12px + .55rem); }
+}

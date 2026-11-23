@@ -1,0 +1,10 @@
+/* Demo B, type and voice: a serif with character for titles (film-credit feel), Inter stays for reading.
+   The orange hero subtitle goes quiet. ?concept=film,human-strip,human-type */
+html[data-concept~="human-type"] :is(.hero h1, section > .container h2, .section-heading h2, .editorial-heading h2, #research .flagship-copy h3) {
+  font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; letter-spacing: 0; line-height: .95;
+}
+html[data-concept~="human-type"] .hero h1 { font-size: clamp(3.6rem, 8vw, 6.5rem); }
+html[data-concept~="human-type"] :is(section > .container h2, .section-heading h2, .editorial-heading h2) { font-size: clamp(2.8rem, 5.4vw, 4.4rem); }
+html[data-concept~="human-type"] #research .flagship-copy h3 { font-size: clamp(2.6rem, 4.4vw, 3.8rem); }
+html[data-concept~="human-type"] .hero h2 { color: #d8d4cc; font-weight: 500; font-size: 1.05rem; letter-spacing: .01em; -webkit-text-fill-color: currentColor; background: none; }
+html[data-concept~="human-type"] .hero .tagline { min-height: 0; max-width: 30rem; margin-inline: auto; color: #a8a49c; }

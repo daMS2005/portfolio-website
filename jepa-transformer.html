@@ -143,9 +143,9 @@
     <main id="main-content" class="detail-main jt" tabindex="-1">
         <header class="detail-hero">
             <div>
-                <span class="detail-kicker">Financial time series · two-stage model</span>
+                <span class="detail-kicker">Financial world model · two-stage model</span>
                 <h1>JEPA Transformer</h1>
-                <p class="detail-lede"><strong>ArgusJEPA</strong> learns an embedding of each asset-day from a sparse, point-in-time feature vector. It is then frozen, and its daily embeddings become the input sequence of <strong>CassaFormer</strong>, a causal Transformer (RoPE, QK-RMSNorm, Mixture-of-Experts) that forecasts returns over several horizons. Hot paths run on custom Triton kernels, kept only where they beat <code>torch.compile</code>.</p>
+                <p class="detail-lede">A world model for financial markets. <strong>ArgusJEPA</strong> learns an embedding of each asset-day from a sparse, point-in-time feature vector. It is then frozen, and its daily embeddings become the input sequence of <strong>CassaFormer</strong>, a causal Transformer (RoPE, QK-RMSNorm, Mixture-of-Experts) that forecasts returns over several horizons. Hot paths run on custom Triton kernels, kept only where they beat <code>torch.compile</code>.</p>
             </div>
             <aside class="detail-status-card">
                 <span class="status-live"><i></i> Weights released</span>

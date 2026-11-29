@@ -24,7 +24,7 @@ html[data-concept~="event-horizon"] .hero-content {
 }
 
 html[data-concept~="event-horizon"] .hero h1 { margin-top: 0; }
-html[data-concept~="event-horizon"] .hero .tagline { min-height: 2lh; margin-bottom: 0.9rem; }
+html[data-concept~="event-horizon"] .hero .tagline { min-height: 3lh; margin-bottom: 0.9rem; }
 html[data-concept~="event-horizon"] .eh-where { margin: 0 0 2rem; font-size: 0.95rem; font-weight: 500; color: #d6d3ce; }
 html[data-concept~="event-horizon"] .eh-where span { white-space: nowrap; }
 html[data-concept~="event-horizon"] .eh-where::before {
@@ -142,7 +142,7 @@ html[data-concept~="event-horizon"] .eh-fall {
     padding-top: calc(var(--r) * 2.45);
     box-sizing: border-box;
   }
-  html[data-concept~="event-horizon"] .hero .tagline { min-height: 3lh; } /* the typed line wraps to 3 lines: no jump */
+  html[data-concept~="event-horizon"] .hero .tagline { min-height: 4lh; } /* the typed line wraps to 4 lines: no jump */
   html[data-concept~="event-horizon"] .eh { top: calc(var(--r) * 0.75); }
   html[data-concept~="event-horizon"] .eh-fig { width: calc(var(--h) * 0.7); height: calc(var(--h) * 0.7); }
 }

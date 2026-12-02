@@ -16,7 +16,7 @@ const isHome = /^\/(index(\.html)?|about|research|projects|skills|websites|conta
 
 const SOCIAL = [['GitHub', 'https://github.com/daMS2005'], ['LinkedIn', 'https://www.linkedin.com/in/daniel-arturo-mora-00747524b/'], ['Hugging Face', 'https://huggingface.co/dams2005']]
   .map(([t, h]) => `<a href="${h}" target="_blank" rel="noopener noreferrer">${t}</a>`).join('');
-const FLAGSHIPS = [['JEPA Transformer', '/jepa-transformer'], ['Brain–LLM Feature Correspondence', '/thesis'], ['TC_ACC Documentary Studio', '/tc-acc']];
+const FLAGSHIPS = [['JEPA Transformer', '/jepa-transformer'], ['TC_ACC Documentary Studio', '/tc-acc'], ['Brain–LLM Feature Correspondence', '/thesis']];
 
 // The hero tagline verbatim; each keyword lights once when its section first enters view.
 let LINE = 'I build software that runs in the real world: web products and machine-learning systems.';

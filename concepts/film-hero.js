@@ -180,7 +180,7 @@ if (hero && content) {
   // ---- bottom credit line: the three flagship works (titles as on their cards)
   const credits = document.createElement('p');
   credits.className = 'fh-credits';
-  credits.innerHTML = '<a href="/jepa-transformer">JEPA Transformer</a> · <a href="/thesis">Brain–LLM Feature Correspondence</a> · <a href="/tc-acc">TC_ACC Documentary Studio</a>';
+  credits.innerHTML = '<a href="/jepa-transformer">JEPA Transformer</a> · <a href="/tc-acc">TC_ACC Documentary Studio</a> · <a href="/thesis">Brain–LLM Feature Correspondence</a>';
   hero.append(credits);
 
   // ---- "See flagship work": fall into the hole, the work irises open from the same point

@@ -3,7 +3,7 @@ html[data-concept~="fade-to-black"] .ftb-hole {
   position: relative;
   width: min(40vmin, 420px);
   aspect-ratio: 1;
-  justify-self: center;
+  margin: 0 auto; /* not justify-self: Safari ignores it here, the parent is a block */
   align-self: center;
   pointer-events: none;
   opacity: 0;
@@ -74,7 +74,7 @@ html[data-concept~="fade-to-black"] footer { background: linear-gradient(transpa
   html[data-concept~="fade-to-black"] .ftb-hole {
     order: -1;
     width: min(52vw, 220px);
-    margin: 1rem 0 2.5rem;
+    margin: 1rem auto 2.5rem;
   }
 }
 

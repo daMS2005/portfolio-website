@@ -121,10 +121,10 @@ export default async function handler(req, res) {
     const recentQuestions = parseList(out[KEYS.length + 2][0]).filter(inRange);
 
     // each visit's timeline: pages, sections, clicks and time on page (newest 200 in the range)
-    // bots and friends stay off the list; visits from before tagging are judged by the same rules
+    // bots and friends stay off the list unless the page asks for just them; visits from before tagging are judged by the same rules
     const hidden = { bot: 0, friend: 0 };
     const recentVisits = parseList(out[KEYS.length + 3][0]).filter(inRange)
-      .filter((v) => { const h = v.hide || hiddenAs(v); if (h) hidden[h]++; return !h; }).slice(0, 200);
+      .filter((v) => { const h = v.hide || hiddenAs(v); if (h) { hidden[h]++; v.hide = h; } return Boolean(h) === (body.hidden === true); }).slice(0, 200);
     const steps = recentVisits.length ? await redis(recentVisits.map((v) => ['LRANGE', `s:${v.sid}`, '0', '-1'])) : [];
     recentVisits.forEach((v, i) => { v.steps = parseList(steps[i]); });
 

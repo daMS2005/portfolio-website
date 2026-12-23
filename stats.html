@@ -120,7 +120,7 @@
             <div class="panel">
                 <h2>Recent visitors</h2>
                 <p class="sub" id="hiddenNote"></p>
-                <div class="vfilter"><input id="vfilter" placeholder="Filter by visitor code" aria-label="Filter by visitor code" autocomplete="off"><button id="vclear" type="button">Show all</button></div>
+                <div class="vfilter"><input id="vfilter" placeholder="Filter by visitor code" aria-label="Filter by visitor code" autocomplete="off"><button id="vclear" type="button">Show all</button><button id="vhidden" type="button">Show hidden</button></div>
                 <div id="visits"></div>
             </div>
             <div class="panel">
@@ -211,20 +211,21 @@
             ).join('');
 
             const h = d.hidden || {};
-            document.getElementById('hiddenNote').textContent = `${h.bot || 0} bot and ${h.friend || 0} friend page loads hidden`;
+            document.getElementById('hiddenNote').textContent = `${h.bot || 0} bot and ${h.friend || 0} friend page loads ${showHidden ? 'hidden from the normal list, shown here' : 'hidden'}`;
+            document.getElementById('vhidden').textContent = showHidden ? 'Back to visitors' : 'Show hidden';
             last = d;
             renderVisits();
         }
 
         // recent visitors and questions, optionally narrowed to one visitor code
-        let last = null;
+        let last = null, showHidden = false;
         function renderVisits() {
             const f = document.getElementById('vfilter').value.trim().toLowerCase(), d = last || {};
             const chip = (vid) => vid ? `<button class="vid" type="button" data-vid="${esc(vid)}" title="Show only this visitor">${esc(vid)}</button> ` : '';
             document.getElementById('visits').innerHTML = visitors(d.recentVisits || []).filter((g) => !f || (g.vid || '').startsWith(f)).map((g) => {
                 const v = g.pages[0], secs = g.pages.reduce((n, p) => n + pageInfo(p).secs, 0);
                 return `<div class="q">${chip(g.vid)}<b>${esc(v.city ? v.city + ', ' : '')}${esc(v.country || '?')}</b> &middot; via ${esc(v.ref || v.source)} &middot; ${esc(v.device)} ${esc(v.browser)}/${esc(v.os)} &middot; ${g.pages.length} page${g.pages.length > 1 ? 's' : ''} &middot; ${g.pages.some((p) => (p.steps || []).length) ? dur(secs) : 'no detail'}
-                    <div class="meta">${[v.vw + '×' + v.vh + (v.scr ? ' (screen ' + v.scr + ')' : ''), v.lang, v.tz, v.dark && 'dark mode', new Date(v.t).toLocaleString()].filter(Boolean).map(esc).join(' &middot; ')}</div>
+                    <div class="meta">${[v.vw + '×' + v.vh + (v.scr ? ' (screen ' + v.scr + ')' : ''), v.lang, v.tz, v.dark && 'dark mode', v.hide && 'hidden: ' + v.hide, new Date(v.t).toLocaleString()].filter(Boolean).map(esc).join(' &middot; ')}</div>
                     <ol class="trail">${g.pages.map((p) => { const i = pageInfo(p); return `<li>${esc(p.page || '/')} <span>&middot; ${i.known ? dur(i.secs) + (i.ended ? '' : '+') + (i.depth ? ' &middot; reached ' + i.depth + '% of the page' : '') : 'no step-by-step record (visited before Oct 29)'}</span>${i.actions.length ? `<ol class="steps">${i.actions.map((x) => `<li><b>+${dur(x.at)}</b>${esc(x.text)}</li>`).join('')}</ol>` : ''}</li>`; }).join('')}</ol></div>`;
             }).join('') || `<p class="sub">${f ? 'No visits for that visitor code.' : 'No visits recorded yet.'}</p>`;
 
@@ -297,7 +298,7 @@
             btn.textContent = inDash ? 'Refreshing…' : 'Checking…';
             try {
                 const pw = document.getElementById('pw').value;
-                const data = await load({ ...(key ? { key } : { password: pw }), ...range() });
+                const data = await load({ ...(key ? { key } : { password: pw }), ...range(), hidden: showHidden });
                 if (!key) sessionStorage.setItem('statsPw', pw);
                 try { localStorage.setItem('mora-notrack', '1'); } catch (e) { /* private mode */ }
                 render(data);
@@ -328,6 +329,7 @@
 
         document.getElementById('login').addEventListener('submit', (e) => { e.preventDefault(); attempt(); });
         document.getElementById('refresh').addEventListener('click', attempt);
+        document.getElementById('vhidden').addEventListener('click', () => { showHidden = !showHidden; attempt(); });
 
         const saved = sessionStorage.getItem('statsPw');
         if (key) attempt();
